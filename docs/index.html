@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101413">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="AUREL">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>AUREL Web — Диктофон</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 10.5V17 M12 6.8v.5"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M2 5h3m5 0h12M2 12h12m5 0h3M2 19h5m5 0h10"/><circle cx="7.5" cy="5" r="2.5"/><circle cx="16.5" cy="12" r="2.5"/><circle cx="9.5" cy="19" r="2.5"/></symbol>
+    <symbol id="i-archive" viewBox="0 0 24 24"><path d="M4 8v13h16V8M3 3h18v5H3zM9 12h6"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4h12l-3 5 3 5H6"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="8.5" y="2" width="7" height="12" rx="3.5"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 18v4m-3 0h6"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5.5" y="5.5" width="13" height="13" rx="1.5"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="2.4" d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4 20 12 7 20Z"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3 6.3 7 1-5 5 1.2 7L12 18l-6.2 3.3 1.2-7-5-5 7-1Z"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="m4 16 13-13 4 4-13 13-5 1ZM14 6l4 4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M3 16v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/></symbol>
+  </svg>
+
+  <main>
+    <section id="studio" class="screen">
+      <header class="brand">
+        <button class="icon" id="info" aria-label="О приложении и установке"><svg><use href="#i-info"/></svg></button>
+        <h1>AUREL<small>WEB</small></h1>
+        <button class="icon" id="settings" aria-label="Настройки расшифровки"><svg><use href="#i-settings"/></svg></button>
+      </header>
+
+      <div class="instrument">
+        <svg viewBox="0 0 320 320" id="dial" role="img" aria-label="Индикатор уровня звука">
+          <defs>
+            <linearGradient id="brass" x1="12%" y1="0%" x2="84%" y2="100%">
+              <stop stop-color="#937747"/><stop offset=".21" stop-color="#e3cb93"/>
+              <stop offset=".44" stop-color="#977b4e"/><stop offset=".63" stop-color="#57452c"/>
+              <stop offset=".85" stop-color="#d5b778"/><stop offset="1" stop-color="#826436"/>
+            </linearGradient>
+            <radialGradient id="face" cx=".42" cy=".28" r=".77">
+              <stop stop-color="#2a2c25"/><stop offset=".62" stop-color="#181d1a"/><stop offset=".92" stop-color="#101513"/><stop offset="1" stop-color="#090e0c"/>
+            </radialGradient>
+          </defs>
+          <circle cx="160" cy="160" r="156" fill="url(#brass)"/>
+          <circle cx="160" cy="160" r="154" fill="none" stroke="#46361e" stroke-width=".55"/>
+          <circle cx="160" cy="160" r="153.3" fill="none" stroke="#ffe5a4" stroke-width=".45"/>
+          <circle cx="160" cy="160" r="151" fill="url(#face)"/>
+          <g fill="none" stroke-linecap="round">
+            <circle cx="160" cy="160" r="148.5" stroke="#a48a57" stroke-width=".75"/>
+            <circle cx="160" cy="160" r="142.5" stroke="#766241" stroke-width=".45"/>
+            <path d="M43.48 202.41 A124 124 0 1 1 276.52 202.41" stroke="#b49764" stroke-width=".65"/>
+            <g id="ticks" stroke="#d2b679"></g>
+          </g>
+          <g id="scale" font-size="9" fill="#c9b890"></g>
+          <text x="160" y="113" class="serif" font-size="26" fill="#d5c194">VU</text>
+          <g id="needle" stroke-linecap="round">
+            <path d="M160 161 49 197" stroke="#000" stroke-opacity=".45" stroke-width="2.2"/>
+            <path d="M160 160 49 196" stroke="#edcf93" stroke-width="1.55"/>
+            <path d="M160 160 177 154" stroke="#ab8b54" stroke-width="2.4"/>
+          </g>
+          <circle cx="160" cy="160" r="8.5" stroke="url(#brass)" stroke-width="1.2" fill="#101514"/>
+          <circle cx="160" cy="160" r="3" fill="#d4b67c"/>
+          <path d="M141 201h38" stroke="#967d50" stroke-width=".7"/>
+          <text id="clock" class="serif" x="160" y="244" font-size="43" fill="#f0e3c3">00:00</text>
+          <text id="fraction" x="160" y="262" font-size="10" fill="#c0ac7f">· 00</text>
+          <text id="state" x="160" y="284" font-size="9.2" letter-spacing="1.7">ГОТОВ</text>
+        </svg>
+      </div>
+      <svg id="wave" viewBox="0 0 400 64" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="gold"><stop stop-color="#80653c" stop-opacity="0"/><stop offset=".2" stop-color="#aa8a54"/><stop offset=".5" stop-color="#efd69a"/><stop offset=".8" stop-color="#aa8a54"/><stop offset="1" stop-color="#80653c" stop-opacity="0"/></linearGradient></defs>
+        <path d="M0 32H400" stroke="url(#gold)" opacity=".32" stroke-width=".7"/>
+        <path id="echo" stroke="url(#gold)" stroke-width=".85" opacity=".55"/>
+        <path id="trace" stroke="url(#gold)" stroke-width="1.25"/>
+      </svg>
+
+      <div class="transport">
+        <button id="marker" disabled><span class="knob"><svg><use href="#i-flag"/></svg></span><span>Метка</span></button>
+        <button id="record" aria-label="Начать запись"><span class="knob"><svg><use href="#i-mic"/></svg></span><span id="record-name">Записать</span></button>
+        <button id="stop" disabled><span class="knob"><svg><use href="#i-stop"/></svg></span><span>Стоп</span></button>
+      </div>
+      <div class="actions">
+        <div id="idle-actions">
+          <button id="archive"><svg><use href="#i-archive"/></svg>Архив</button>
+          <button id="import"><svg><use href="#i-upload"/></svg>Загрузить аудио</button>
+        </div>
+        <div id="record-note" hidden><span id="markers-count"></span>Не блокируйте экран во время записи</div>
+      </div>
+      <button class="small" id="offline" aria-live="polite">Подготовка к работе без сети · 39 МБ</button>
+    </section>
+
+    <section id="library" class="screen" hidden>
+      <header>
+        <button class="icon" id="home" aria-label="В студию"><svg><use href="#i-back"/></svg></button>
+        <h2>Архив голоса</h2>
+        <button class="icon" id="add" aria-label="Загрузить аудио"><svg><use href="#i-upload"/></svg></button>
+      </header>
+      <label class="search"><svg><use href="#i-search"/></svg><input type="search" aria-label="Поиск по записям" id="search" placeholder="Найти запись или фразу"></label>
+      <div class="tabs">
+        <button id="all" aria-pressed="true">Все записи</button>
+        <button id="favorites" aria-pressed="false">Избранное</button>
+      </div>
+      <div id="list"></div>
+      <p id="empty"></p>
+    </section>
+
+    <section id="detail" class="screen" hidden>
+      <header>
+        <button class="icon" id="back" aria-label="К архиву"><svg><use href="#i-back"/></svg></button>
+        <h2 id="title"></h2>
+        <button class="icon" id="edit" aria-label="Переименовать"><svg><use href="#i-pen"/></svg></button>
+      </header>
+      <div id="player">
+        <audio preload="metadata"></audio>
+        <button id="play" class="icon" aria-label="Воспроизвести"><svg><use href="#i-play"/></svg></button>
+        <span id="position">00:00</span>
+        <input id="seek" aria-label="Позиция воспроизведения" type="range" min="0" max="1" value="0" step="0.01">
+        <span id="duration">00:00</span>
+      </div>
+      <p id="warning" role="alert" hidden></p>
+      <div id="markers"></div>
+      <div class="section-label"><h3>Расшифровка</h3><button id="copy" class="icon" aria-label="Копировать текст"><svg><use href="#i-copy"/></svg></button></div>
+      <div id="progress" hidden><progress max="100"></progress><span id="progress-label" role="status"></span><button id="cancel">Остановить</button></div>
+      <p class="muted" id="result" role="status"></p>
+      <div id="phrases"></div>
+      <div class="exports">
+        <button id="export-audio"><svg><use href="#i-download"/></svg>Аудио</button>
+        <button id="export-text"><svg><use href="#i-download"/></svg>Текст TXT</button>
+      </div>
+      <button class="line" id="retry">Расшифровать</button>
+      <button id="delete">Удалить запись</button>
+    </section>
+  </main>
+  <input type="file" id="file" accept="audio/*,.m4a,.mp3,.wav,.aac,.mp4,.webm,.ogg,.flac" hidden>
+
+  <dialog id="about">
+    <h2>AUREL Web</h2>
+    <p>Диктофон с распознаванием русской речи. Звук и текст обрабатываются на этом устройстве.</p>
+    <h3>На iPhone</h3>
+    <p>В Safari нажмите «Поделиться» → «На экран „Домой“» → «Добавить». Откройте AUREL с экрана «Домой» при наличии сети и дождитесь надписи «Доступно офлайн».</p>
+    <p>При записи и расшифровке оставляйте приложение открытым. Блокировка экрана или звонок могут прервать запись.</p>
+    <p>Для долгой встречи запишите звук в «Диктофоне» iPhone. Выберите «Поделиться» → «Сохранить в Файлы», затем «Загрузить аудио» в AUREL.</p>
+    <p class="muted">При очистке данных сайта или нехватке места архив может исчезнуть. Сохраняйте важные файлы отдельно.</p>
+    <a href="licenses/NOTICE.txt" target="_blank" rel="noopener">Авторы и лицензии</a>
+    <form method="dialog"><button class="primary">Закрыть</button></form>
+  </dialog>
+  <dialog id="options">
+    <form id="options-form">
+      <h2>Расшифровка</h2>
+      <label for="dictionary">Словарь</label>
+      <p class="muted">Добавьте имена и термины по одному на строку. Подсказки применятся при следующей расшифровке.</p>
+      <textarea id="dictionary" rows="8" maxlength="6400" spellcheck="false"></textarea>
+      <button type="button" id="reset">Вернуть словарь AUREL</button>
+      <div class="pair"><button type="button" data-close>Отмена</button><button class="primary">Сохранить</button></div>
+    </form>
+  </dialog>
+  <dialog id="rename">
+    <form id="rename-form"><h2>Название записи</h2>
+      <input id="new-name" required maxlength="120" autocomplete="off" aria-label="Название записи">
+      <div class="pair"><button type="button" data-close>Отмена</button><button class="primary">Сохранить</button></div>
+    </form>
+  </dialog>
+  <dialog id="confirm">
+    <h2>Удалить запись?</h2>
+    <p>Аудио, маркеры и текст исчезнут из архива AUREL. Исходный файл в «Файлах» останется.</p>
+    <div class="pair"><button data-close>Отмена</button><button id="remove">Удалить</button></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

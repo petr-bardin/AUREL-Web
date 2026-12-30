@@ -1,0 +1,27 @@
+AUREL Web
+Пётр Бардин и ChatGPT (OpenAI).
+Веб-версия по мотивам приложения AUREL для Android.
+https://github.com/petr-bardin/Dictophon
+Исходная версия AUREL 1.1 — MIT. Сборка AUREL Web с TinyASR — GPL-3.0-or-later.
+Исходники приложения распространяются без компиляции в каталоге сайта.
+
+TinyASR — Dmytro Karaush, Telegram Messenger. GPL-3.0-or-later.
+https://github.com/dkaraush/tinyasr/tree/39021c5372df3d311c9968583c60331e03ab097b
+Браузерный модуль web/tinyasr.wasm используется без изменений.
+Исходный код и команды сборки — tinyasr-src.zip, web/build.sh.
+Для одноядерного модуля используется первая команда cargo build из web/build.sh,
+запущенная в web/wasm для цели wasm32-unknown-unknown с SIMD128.
+Лицензия — TinyASR-GPL-3.0.txt.
+Модель en-ru-uk.tzf.gz — Telegram Messenger, https://huggingface.co/TelegramMessenger/TinyASR
+Обучающие данные — https://huggingface.co/datasets/espnet/yodas3
+Silero VAD — Silero Team, MIT, см. Silero-MIT.txt.
+Модели упакованы gzip. Для получения исходного en-ru-uk.tzf.gz объедините
+en-ru-uk.tzf.00.pack … en-ru-uk.tzf.15.pack последовательно, без разделителей.
+silero_vad.onnx.pack соответствует silero_vad.onnx.gz из репозитория TinyASR.
+
+Mediabunny 1.66.8, Vanilagy and contributors — MPL-2.0.
+Файл dist/bundles/mediabunny.min.mjs не изменён. Лицензия — Mediabunny-MPL-2.0.txt.
+Исходный код доступен в пакете https://registry.npmjs.org/mediabunny/-/mediabunny-1.66.8.tgz
+
+Шрифты Cormorant Garamond и Manrope — SIL Open Font License.
+См. CormorantGaramond-OFL.txt и Manrope-OFL.txt.
