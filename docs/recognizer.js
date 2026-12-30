@@ -4,15 +4,23 @@ let api, file, pcm, phrase, lastEnd
 const phrases = []
 
 async function asset(names, hash) {
-  const parts = await Promise.all([].concat(names).map(async name => {
-    const response = await fetch('assets/' + name)
-    if (!response.ok) throw new Error(name)
+  const urls = [].concat(names).map(name => 'assets/' + name)
+  const parts = await Promise.all(urls.map(async url => {
+    const response = await fetch(url)
+    if (!response.ok) throw new Error(url)
     return response.blob()
   }))
   const data = await new Blob(parts).arrayBuffer()
   const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', data))
   if (Array.from(digest, b => b.toString(16).padStart(2, '0')).join('') !== hash) {
-    throw new Error('Checksum mismatch for ' + names)
+    // The next offline check will re-fetch just this asset, leaving IndexedDB intact.
+    const prefix = 'aurel-web:' + new URL('./', self.location.href).href + ':'
+    for (const key of await caches.keys()) {
+      if (!key.startsWith(prefix)) continue
+      const cache = await caches.open(key)
+      await Promise.all(urls.map(url => cache.delete(url)))
+    }
+    throw new Error('Model checksum mismatch')
   }
   return data
 }

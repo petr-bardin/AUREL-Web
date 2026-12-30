@@ -1,5 +1,5 @@
 const prefix = 'aurel-web:' + self.registration.scope + ':'
-const version = prefix + '1'
+const version = prefix + '2'
 const files = [
   'index.html', 'style.css', 'app.js', 'capture.js', 'dial.js', 'archive.js', 'audio.js', 'recognizer.js',
   'manifest.webmanifest', 'assets/icon.svg', 'assets/icon-192.png', 'assets/icon-512.png',

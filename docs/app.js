@@ -338,6 +338,7 @@ async function recognize() {
     }
   } catch (error) {
     current.problem = error.name === 'AbortError' ? 'Расшифровка остановлена.' : error.message
+    if (error.name !== 'AbortError') offline()
     if (current.phrases.length) current.problem += ' Сохранён предыдущий текст.'
   }
   if (!current.unsaved) {

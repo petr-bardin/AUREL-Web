@@ -169,6 +169,26 @@ def check_chromium(p, url):
     click(".entry")
     page.wait_for_selector("#detail:visible #phrases button")
     assert first == page.inner_text("#phrases")
+
+    # A corrupt model must not overwrite the transcript or require clearing site data.
+    page.evaluate("""async () => {
+      const cache = await caches.open((await caches.keys()).find(name => name.startsWith('aurel-web:')))
+      await cache.put('./assets/en-ru-uk.tzf.05.pack', new Response('corrupt'))
+    }""")
+    click("#retry")
+    assert wait_for_result(page) == first
+    assert "Сохранён предыдущий текст" in page.text_content("#result")
+    context.set_offline(False)
+    page.reload()
+    page.wait_for_selector("#offline.ready")
+    context.set_offline(True)
+    click("#archive")
+    click(".entry")
+    page.wait_for_selector("#detail:visible #phrases button")
+    click("#retry")
+    assert wait_for_result(page) == first
+    assert not page.text_content("#result")
+    print("Model repair and transcript preservation OK", flush=True)
     click("#back")
     print("Mic, marker, pause/resume, persistence and deletion OK", flush=True)
 
